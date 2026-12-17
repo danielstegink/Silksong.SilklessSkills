@@ -1,47 +1,26 @@
 ﻿using HarmonyLib;
 using HutongGames.PlayMaker.Actions;
 using SilklessSkills.Settings;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SilklessSkills.Helpers
 {
     [HarmonyPatch(typeof(TakeSilk), "OnEnter")]
     public static class TakeSilk_OnEnter
     {
-        /// <summary>
-        /// Stores the silk cost of various actions so they can be reset afterwards
-        /// </summary>
-        private static Dictionary<SilkSkills, int?> silkCosts = new Dictionary<SilkSkills, int?>();
-
         [HarmonyPrefix]
-        public static void Prefix(TakeSilk __instance)
+        public static void Prefix(TakeSilk __instance, out int __state)
         {
-            if (NegateCost(__instance, out SilkSkills skill))
+            __state = __instance.amount.Value;
+            if (NegateCost(__instance))
             {
-                if (!silkCosts.ContainsKey(skill))
-                {
-                    silkCosts.Add(skill, null);
-                }
-
-                silkCosts[skill] = __instance.amount.Value;
                 __instance.amount.Value = 0;
             }
         }
 
         [HarmonyPostfix]
-        public static void Postfix(TakeSilk __instance)
+        public static void Postfix(TakeSilk __instance, int __state)
         {
-            SilkSkills skill = GetCurrentSkill(__instance);
-            if (silkCosts.ContainsKey(skill) &&
-                silkCosts[skill] != null)
-            {
-#pragma warning disable CS8629 // Nullable value type may be null.
-                __instance.amount.Value = silkCosts[skill].Value;
-#pragma warning restore CS8629 // Nullable value type may be null.
-                silkCosts[skill] = null;
-            }
+            __instance.amount.Value = __state;
         }
 
         /// <summary>
@@ -50,9 +29,9 @@ namespace SilklessSkills.Helpers
         /// <param name="__instance"></param>
         /// <param name="skill">Name of the skill to negate</param>
         /// <returns></returns>
-        private static bool NegateCost(TakeSilk __instance, out SilkSkills skill)
+        private static bool NegateCost(TakeSilk __instance)
         {
-            skill = GetCurrentSkill(__instance);
+            SilkSkills skill = GetCurrentSkill(__instance);
             switch (skill)
             {
                 case SilkSkills.Taunt:
@@ -61,6 +40,8 @@ namespace SilklessSkills.Helpers
                     return ConfigSettings.harpoonFlag.Value;
                 case SilkSkills.Needolin:
                     return ConfigSettings.needolinFlag.Value;
+                case SilkSkills.Linecaster:
+                    return ConfigSettings.fishingFlag.Value;
                 default:
                     return false;
             }
@@ -88,6 +69,11 @@ namespace SilklessSkills.Helpers
             if (__instance.State.Name.Equals("Take Silk End"))
             {
                 return SilkSkills.Needolin;
+            }
+
+            if (__instance.State.name.Equals("Caster Charge Ground"))
+            {
+                return SilkSkills.Linecaster;
             }
 
             return SilkSkills.None;

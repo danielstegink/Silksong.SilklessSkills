@@ -13,9 +13,6 @@
     <AnalysisMode>recommended</AnalysisMode>
     <!-- Ignore warning about processor architecture mismatch with PlayMaker ConditionalExpression -->
     <NoWarn>$(NoWarn);MSB3270</NoWarn>
-    <RestorePackagesWithLockFile>True</RestorePackagesWithLockFile>
-    <!-- CI environment variable is automatically set by GitHub actions -->
-    <RestoreLockedMode Condition="'$(CI)' == 'true'">True</RestoreLockedMode>
     <!--Allow access of private members at runtime.-->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!--Shortens and anonymizes paths in debug symbols relative to the project directory. Breakpoints will not work, however.-->
@@ -26,7 +23,7 @@
     <!--<DllPath>..\..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Hollow Knight Silksong\Hollow Knight Silksong_Data\Managed</DllPath>-->
   </PropertyGroup>
   <ItemGroup>
-    <Content Include="..\languages\en.json" Link="Deployment\en.json" />
+    <Content Include="..\languages\en.json" Link="Deployment\Languages\en.json" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
@@ -64,10 +61,10 @@
     <None Include="..\CHANGELOG.md" Link="Deployment\CHANGELOG.md" />
     <None Include="..\Directory.Build.props" Link="Deployment\Directory.Build.props" />
     <None Include="..\thunderstore\thunderstore.toml" Link="Deployment\thunderstore.toml" />
-    <None Include="..\languages\en.json" Link="Deployment\en.json" />
+    <None Include="..\languages\en.json" Link="Deployment\Languages\en.json" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Deployment\" />
+    <Folder Include="Deployment\Languages\" />
   </ItemGroup>
   <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
     <ItemGroup>

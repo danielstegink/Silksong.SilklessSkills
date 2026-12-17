@@ -5,6 +5,7 @@ namespace SilklessSkills.Settings
 {
     public static class ConfigSettings
     {
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
         /// <summary>
         /// Integrates with UI to set whether or not Taunt costs Silk
         /// </summary>
@@ -46,6 +47,12 @@ namespace SilklessSkills.Settings
         public static ConfigEntry<bool> lanternFlag;
 
         /// <summary>
+        /// Integrates with UI to set whether or not Linecaster costs Silk
+        /// </summary>
+        public static ConfigEntry<bool> fishingFlag;
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
+
+        /// <summary>
         /// Initializes the settings
         /// </summary>
         /// <param name="config"></param>
@@ -60,11 +67,11 @@ namespace SilklessSkills.Settings
             if (name.Exists &&
                 description.Exists)
             {
-                tauntFlag = config.Bind<bool>("Modifier", name, defaultValue, description);
+                tauntFlag = config.Bind("Modifier", name, defaultValue, description);
             }
             else
             {
-                tauntFlag = config.Bind<bool>("Modifier", "1", defaultValue, "2");
+                tauntFlag = config.Bind("Modifier", "TAUNT_NAME", defaultValue, "TAUNT_DESC");
             }
 
             // Clawline
@@ -73,11 +80,11 @@ namespace SilklessSkills.Settings
             if (name.Exists &&
                 description.Exists)
             {
-                harpoonFlag = config.Bind<bool>("Modifier", name, defaultValue, description);
+                harpoonFlag = config.Bind("Modifier", name, defaultValue, description);
             }
             else
             {
-                harpoonFlag = config.Bind<bool>("Modifier", "1", defaultValue, "2");
+                harpoonFlag = config.Bind("Modifier", "HARPOON_NAME", defaultValue, "HARPOON_DESC");
             }
 
             // Silk Soar
@@ -86,11 +93,11 @@ namespace SilklessSkills.Settings
             if (name.Exists &&
                 description.Exists)
             {
-                superJumpFlag = config.Bind<bool>("Modifier", name, defaultValue, description);
+                superJumpFlag = config.Bind("Modifier", name, defaultValue, description);
             }
             else
             {
-                superJumpFlag = config.Bind<bool>("Modifier", "1", defaultValue, "2");
+                superJumpFlag = config.Bind("Modifier", "SUPER_JUMP_NAME", defaultValue, "SUPER_JUMP_DESC");
             }
 
             // Needolin
@@ -99,11 +106,11 @@ namespace SilklessSkills.Settings
             if (name.Exists &&
                 description.Exists)
             {
-                needolinFlag = config.Bind<bool>("Modifier", name, defaultValue, description);
+                needolinFlag = config.Bind("Modifier", name, defaultValue, description);
             }
             else
             {
-                needolinFlag = config.Bind<bool>("Modifier", "1", defaultValue, "2");
+                needolinFlag = config.Bind("Modifier", "NEEDOLIN_NAME", defaultValue, "NEEDOLIN_DESC");
             }
 
             // Silkspeed Anklets
@@ -112,11 +119,11 @@ namespace SilklessSkills.Settings
             if (name.Exists &&
                 description.Exists)
             {
-                speedFlag = config.Bind<bool>("Modifier", name, defaultValue, description);
+                speedFlag = config.Bind("Modifier", name, defaultValue, description);
             }
             else
             {
-                speedFlag = config.Bind<bool>("Modifier", "1", defaultValue, "2");
+                speedFlag = config.Bind("Modifier", "SPEED_NAME", defaultValue, "SPEED_DESC");
             }
 
             // Silkshot
@@ -125,11 +132,11 @@ namespace SilklessSkills.Settings
             if (name.Exists &&
                 description.Exists)
             {
-                gunFlag = config.Bind<bool>("Modifier", name, defaultValue, description);
+                gunFlag = config.Bind("Modifier", name, defaultValue, description);
             }
             else
             {
-                gunFlag = config.Bind<bool>("Modifier", "1", defaultValue, "2");
+                gunFlag = config.Bind("Modifier", "GUN_NAME", defaultValue, "GUN_DESC");
             }
 
             // Snare Setter
@@ -138,11 +145,11 @@ namespace SilklessSkills.Settings
             if (name.Exists &&
                 description.Exists)
             {
-                trapFlag = config.Bind<bool>("Modifier", name, defaultValue, description);
+                trapFlag = config.Bind("Modifier", name, defaultValue, description);
             }
             else
             {
-                trapFlag = config.Bind<bool>("Modifier", "1", defaultValue, "2");
+                trapFlag = config.Bind("Modifier", "TRAP_NAME", defaultValue, "TRAP_DESC");
             }
 
             // Wispfire Lantern
@@ -151,11 +158,24 @@ namespace SilklessSkills.Settings
             if (name.Exists &&
                 description.Exists)
             {
-                lanternFlag = config.Bind<bool>("Modifier", name, defaultValue, description);
+                lanternFlag = config.Bind("Modifier", name, defaultValue, description);
             }
             else
             {
-                lanternFlag = config.Bind<bool>("Modifier", "1", defaultValue, "2");
+                lanternFlag = config.Bind("Modifier", "LANTERN_NAME", defaultValue, "LANTERN_DESC");
+            }
+
+            // Linecaster
+            name = new LocalisedString($"Mods.{SilklessSkills.Id}", "FISHING_NAME");
+            description = new LocalisedString($"Mods.{SilklessSkills.Id}", "FISHING_DESC");
+            if (name.Exists &&
+                description.Exists)
+            {
+                fishingFlag = config.Bind("Modifier", name, defaultValue, description);
+            }
+            else
+            {
+                fishingFlag = config.Bind("Modifier", "FISHING_NAME", defaultValue, "FISHING_DESC");
             }
         }
     }

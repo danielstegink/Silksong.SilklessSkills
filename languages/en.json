@@ -14,5 +14,7 @@
 	"TRAP_NAME": "Snare Setter",
 	"TRAP_DESC": "Should Snare Setter be free?",
 	"LANTERN_NAME": "Wispfire Lantern",
-	"LANTERN_DESC": "Should Wispfire Lantern be free?"
+	"LANTERN_DESC": "Should Wispfire Lantern be free?",
+	"FISHING_NAME": "Linecaster",
+	"FISHING_DESC":  "Should Linecaster be free?"
 }

@@ -10,3 +10,4 @@ menu (F1).
 - Silkshot
 - Snare Setter
 - Wispfire Lantern
+- Linecaster

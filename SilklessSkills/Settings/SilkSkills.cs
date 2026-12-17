@@ -10,6 +10,7 @@
         Silkshot,
         SnareSetter,
         WispfireLantern,
+        Linecaster,
         None
     }
 }
